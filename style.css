@@ -32,3 +32,24 @@ dialog{border:0;border-radius:10px;padding:24px;max-width:min(460px,92vw);backgr
 .fl{display:flex;gap:10px;flex-wrap:wrap}select{min-height:46px;padding:6px 12px;border:1px solid var(--g);border-radius:6px;background:var(--card)}
 @media(max-width:899px){#ujian.s{display:block}#ujian.s #soal,#nav{padding-bottom:170px!important}#nav{border:0}.s #nav{display:none}.s.o #nav{display:block}.s.o #soal{display:none}.s~#bar #buka{display:inline-flex}.no{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}.no button{min-height:44px}.ms button{min-height:44px}}
 @media(max-width:600px){.op.f{grid-template-columns:repeat(3,minmax(0,1fr))}.fr>div{width:72px}.mx{grid-template-columns:repeat(3,80px)}.mx>div{width:80px}#bar button{padding:9px 13px;font-size:16px}#jam{font-size:20px}.rv li,.op label{grid-template-columns:36px 1fr}.rv li small,.op:not(.f) label small{grid-column:2}}
+
+/* Interaksi */
+button,.a,.op label{transition:background-color .15s,transform .12s,border-color .15s}button:active,.a:active,.op:not(.z) label:active{transform:scale(.97)}
+.op:not(.z) label:has(input:checked){border-color:var(--ink);background:var(--hov)}
+.br{height:8px;background:var(--hov);border-radius:4px;position:relative}.br i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--g)}.br u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.c{transition:border-color .15s,box-shadow .15s}.c:hover{border-color:var(--g);box-shadow:0 4px 16px #17231e14}
+.pg{display:flex;gap:5px;margin-bottom:18px}.pg i{flex:1;height:8px;border-radius:4px;background:var(--line);transition:background-color .3s}.pg .y{background:var(--g)}.pg .n{background:var(--o)}.pg .now{box-shadow:0 0 0 2px var(--ink)}
+.no button.e{background:var(--o);border-color:var(--ob);color:#17231e}.gr{grid-template-columns:repeat(auto-fill,minmax(44px,1fr));margin:12px 0 18px;max-width:880px}.gr button{min-height:44px}
+#lat{width:min(760px,94vw);max-width:none;max-height:90vh}.lt{display:flex;justify-content:space-between;align-items:center;gap:12px}#lat .rv{border:0;padding-block:6px}#lat .act{position:sticky;bottom:-24px;background:var(--card);padding:12px 0 24px;margin:0 0 -24px}
+.rv{scroll-margin-top:12px;outline:0}
+.pesta{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}.pesta i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px}
+@media(prefers-reduced-motion:no-preference){
+.in{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateX(18px)}}
+.yes .k{animation:yes .4s ease-out}@keyframes yes{40%{transform:scale(1.025)}}
+.nah .m{animation:nah .35s}@keyframes nah{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.yes .x,.nah .x{animation:up .35s ease-out}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.ms .sq,#gr button{animation:pop .3s ease-out backwards;animation-delay:var(--d)}@keyframes pop{from{opacity:0;transform:scale(.3)}}
+.br i{animation:isi .8s ease-out}@keyframes isi{from{width:0}}
+.hi{animation:hi 1.2s}@keyframes hi{from{background:var(--kb)}}
+.pesta i{animation:jatuh 2.4s ease-in forwards}@keyframes jatuh{to{transform:translate(var(--x),105vh) rotate(var(--r));opacity:.6}}
+}
