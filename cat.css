@@ -1,0 +1,20 @@
+/* Layar ngerjain soal, disusun seperti layar CAT: info ujian di atas, nomor di kiri, soal di kanan, sisa waktu di kanan bawah. */
+#ujian{--biru:#1d5a9e;--merah:#c62f2b;--hijau:#2b7a37;--garis:#b9c0c8;background:#fff;color:#1c1f23;min-height:100vh;display:grid;grid-template:auto 1fr/290px 1fr;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.5}
+#ujian button{border-radius:4px;border:1px solid transparent;font-family:inherit;font-weight:700;color:#fff;transform:none}#ujian button:hover{filter:brightness(.9)}#ujian :focus-visible{outline:3px solid #111;outline-offset:2px}
+#info{grid-column:1/-1;background:var(--biru);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}#info h1{font-size:20px;line-height:1.2}
+#ket{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0;font-size:16px}#ket div{display:flex;gap:7px}#ket dd{margin:0;font-weight:700}
+#alat{margin-left:auto;display:flex;gap:8px;align-items:center}#ujian #alat button{min-height:44px;min-width:44px;padding:6px 14px;background:#fff;color:var(--biru)}#ujian #alat [aria-pressed=true]{background:#0d3463;color:#fff;border-color:#fff}#ujian #alat #selesai{background:var(--merah);color:#fff;border-color:#fff}
+#nav{background:#eef1f4;border-right:1px solid var(--garis);padding:14px}#nav h3{font-size:16px;margin:12px 0 6px}#nav h3:first-child{margin-top:0}
+#nav .no{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:0}#ujian #nav .no button{min-height:36px;padding:0;font-size:15px;background:var(--merah);border:0;border-radius:2px;color:#fff}#ujian #nav .no button.d{background:var(--hijau)}#ujian #nav .no button.c{outline:3px solid #111;outline-offset:0}
+#isi{padding:22px max(16px,2.4vw) 110px}#soal{max-width:940px;padding:0}#ujian #soal{outline:0}#soal .h{border-bottom:1px solid var(--garis);padding-bottom:10px;margin-bottom:16px}#soal h2{font-size:20px}
+#ujian .t{background:#f5f7f9;border:1px solid var(--garis);border-radius:2px}#ujian .op{gap:2px;margin-top:18px}
+#ujian .op label{display:grid;grid-template-columns:auto auto 1fr auto;gap:10px;align-items:start;padding:9px 10px;border:1px solid transparent;border-radius:2px;background:none;transform:none}#ujian .op:not(.z) label:hover{background:#eef3f9}
+#ujian .op input{position:static;opacity:1;width:20px;height:20px;margin:3px 0 0;accent-color:var(--biru)}#ujian .op label:has(input:checked){background:#e3edf8;border-color:var(--biru)}
+#ujian .op .l,#ujian .op .b{all:unset;font-weight:400}#ujian .op .l::after,#ujian .op .b::after{content:"."}
+#ujian .op.f{gap:8px}#ujian .op.f label{grid-template-columns:auto 1fr;justify-items:start;border-color:var(--garis)}#ujian .op.f label>svg,#ujian .op.f label>small{grid-column:1/-1}
+#ujian .x{border-radius:2px;border-color:var(--garis);max-width:940px}
+#bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}#ujian #bar button{min-height:46px;padding:9px 20px}#ujian #simpan{background:var(--hijau)}#ujian #lewat{background:#f0b429;color:#1c1f23}
+#jam{position:fixed;right:0;bottom:0;z-index:6;background:#1c1f23;color:#fff;font-size:26px;font-weight:700;line-height:1.2;padding:12px 22px;font-variant-numeric:tabular-nums}#jam.w1{background:var(--merah);color:#fff}
+@media(min-width:900px){#ujian.o,#ujian.h{grid-template-columns:1fr}#ujian.o{grid-template-rows:auto 1fr}#ujian.h{grid-template-rows:auto auto 1fr}#ujian.o #nav{display:none}#ujian.o.h{grid-template-rows:auto 1fr}#ujian.h #nav{border-right:0;border-bottom:1px solid var(--garis)}#ujian.h #nav .no{grid-template-columns:repeat(auto-fill,38px)}}
+@media(max-width:899px){#ujian{grid-template-columns:1fr}#nav{display:none;border:0}#ujian.o #nav{display:block}#ujian.o #isi{display:none}#ujian #nav .no{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}#ujian #nav .no button{min-height:44px}#alat .v{display:none}#info{padding:10px 16px}#jam{font-size:21px;padding:10px 16px}}
+@media(max-width:600px){#alat{margin-left:0;width:100%;justify-content:space-between}#ket{font-size:15px;gap:2px 16px}#ujian .op:not(.f) label small{grid-column:3}}

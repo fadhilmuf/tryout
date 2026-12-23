@@ -3,15 +3,18 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../cat.css"></head><body>
 <main id="awal">
  <div class="top"><div class="w"><h1>Simulasi SKD 01</h1><p>110 soal, 100 menit. Buatan Claude, bukan soal BKN.</p><button id="mulai" disabled>Memuat soal...</button> <a href="../" style="color:#fff;margin-left:16px">Ke rapor</a></div></div>
  <div class="w"><div class="sheet" id="sheet"></div>
  <div class="info"><div id="riw" hidden><h2>Percobaan sebelumnya</h2><ul id="riwl"></ul></div></div></div>
 </main>
-<main id="ujian" hidden><nav id="nav" aria-label="Nomor soal"></nav><section id="soal" tabindex="-1" style="outline:0"></section></main>
-<div id="bar" hidden><button class="p" id="simpan">Simpan dan Lanjutkan</button><button id="lewat">Lewatkan</button><button id="buka">Nomor soal</button><button id="selesai">Selesai</button><div id="jam" role="timer" aria-label="Sisa waktu"></div></div>
+<main id="ujian" hidden>
+ <header id="info"><h1 id="uj"></h1><dl id="ket"></dl><div id="alat"><button id="buka" aria-label="On/Off nomor soal">On/Off</button><button class="v" id="v1" aria-label="1, nomor soal di kiri">1</button><button class="v" id="v2" aria-label="2, nomor soal di atas">2</button><button id="selesai">Selesai Ujian</button></div></header>
+ <nav id="nav" aria-label="Nomor soal"></nav>
+ <section id="isi"><section id="soal" tabindex="-1"></section><div id="bar" hidden><button id="simpan">Simpan dan Lanjutkan</button><button id="lewat">Lewatkan soal ini</button></div><div id="jam" role="timer" aria-label="Sisa waktu"></div></section>
+</main>
 <main id="hasil" hidden></main>
 <div id="msg" role="status" hidden></div>
 <dialog id="dlg"><h2 id="dh"></h2><p id="dp"></p><div><button class="p" id="dy"></button><button id="dn"></button></div></dialog>
-<script src="app.js"></script></body></html>
+<script src="../cat.js"></script><script src="app.js"></script></body></html>
