@@ -1,19 +1,19 @@
 {
-const $=i=>document.getElementById(i),H='ABCDE',DUR=100*60e3,KEY='skd01-v1',SEC={TWK:[0,30,65,150,'Tes Wawasan Kebangsaan'],TIU:[30,65,80,175,'Tes Intelegensia Umum'],TKP:[65,110,166,225,'Tes Karakteristik Pribadi']};
+const $=i=>document.getElementById(i),H='ABCDE',DUR=100*60e3,SEC={TWK:[0,30,65,150,'Tes Wawasan Kebangsaan'],TIU:[30,65,80,175,'Tes Intelegensia Umum'],TKP:[65,110,166,225,'Tes Karakteristik Pribadi']};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1e3));return[s/3600|0,(s/60|0)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':')},mnt=ms=>{const s=Math.round(ms/1e3);return s<60?s+' detik':(s/60|0)+' menit'+(s%60?' '+s%60+' detik':'')};
-let Q=[],S=null,cur=0,pick=-1,since=0,tick=0,db=null,hist=[],last=null,mt=0;
+let KEY='',NP=1,Q=[],S=null,cur=0,pick=-1,since=0,tick=0,db=null,hist=[],last=null,mt=0;
 const put=()=>{try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch{}},get=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
 const show=v=>{for(const i of['awal','ujian','hasil'])$(i).hidden=i!==v;$('bar').hidden=v!=='ujian';scrollTo(0,0)};
 const say=t=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(mt);mt=setTimeout(()=>$('msg').hidden=true,3500)};
 const ask=(h,p,y,n,f)=>{$('dh').textContent=h;$('dp').textContent=p;$('dy').textContent=y;$('dn').textContent=n;$('dy').onclick=()=>{$('dlg').close();f()};$('dn').onclick=()=>$('dlg').close();$('dlg').showModal()};
 const calm=matchMedia('(prefers-reduced-motion: reduce)'),main=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
 const naik=(el,v)=>{if(calm.matches||document.hidden||!v){el.textContent=v;return}const t0=performance.now(),f=t=>{const x=Math.max(0,Math.min(1,(t-t0)/800));el.textContent=Math.round(v*(1-(1-x)**3));x<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
-const pts=(i,a)=>a<0?0:Q[i].p?Q[i].p[a]:a===Q[i].k?5:0;
+const pts=(i,a)=>a<0||!Q[i]?0:Q[i].p?Q[i].p[a]:a===Q[i].k?5:0;
 const body=q=>(q.t?`<div class="t">${esc(q.t)}</div>`:'')+`<p class="q">${esc(q.q)}</p>`+(q.tb?`<table>${q.tb.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table><p class="q">${esc(q.q2)}</p>`:'')+(q.seq?`<div class="fr">${q.seq.map(s=>`<div>${s}</div>`).join('')}<div>?</div></div>`:'')+(q.ana?`<div class="fr"><div>${q.ana[0]}</div><em>:</em><div>${q.ana[1]}</div><em>=</em><div>${q.ana[2]}</div><em>:</em><div>?</div></div>`:'')+(q.mat?`<div class="mx">${q.mat.map(s=>`<div>${s}</div>`).join('')}<div>?</div></div>`:'');
 const opt=(q,j)=>q.fig?q.o[j]:`<span>${esc(q.o[j])}</span>`;
 const sheet=()=>{$('sheet').innerHTML=Object.entries(SEC).map(([k,[a,b,pas,max,n]])=>`<section><div><b>${k}</b>${n}<br><span class="sm mut">Batas lulus ${pas} dari ${max}</span></div><div class="bub">${Array.from({length:b-a},(_,i)=>{const n=a+i,A=last?.ans;return`<${A?`button data-r="${n}" aria-label="Pembahasan soal ${n+1}"`:'i'} class="${A?(pts(n,A[n])===5?'i1':pts(n,A[n])>2?'i2':'i0'):''}">${n+1}</${A?'button':'i'}>`}).join('')}</div></section>`).join('');
  $('riw').hidden=!hist.length;$('riwl').innerHTML=hist.map((h,i)=>`<li>${esc(new Date(h.at).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}))}: <b>${+h.total}</b> (TWK ${+h.TWK}, TIU ${+h.TIU}, TKP ${+h.TKP}) <button data-h="${i}">Lihat pembahasan</button></li>`).join('')};
-const nav=()=>{cat.info('Simulasi SKD 01',100,S.ans);$('nav').innerHTML=Object.entries(SEC).map(([k,[a,b]])=>`<h3>${k}</h3>`+cat.nomor(a,b,S.ans,cur)).join('');cat.tutup()};
+const nav=()=>{cat.info('Simulasi SKD '+NP,100,S.ans);$('nav').innerHTML=Object.entries(SEC).map(([k,[a,b]])=>`<h3>${k}</h3>`+cat.nomor(a,b,S.ans,cur)).join('');cat.tutup()};
 const lap=()=>{const t=Date.now();S.dur[cur]+=Math.max(0,Math.min(t,S.end)-since);since=t};
 const go=n=>{lap();cur=S.cur=n;pick=S.ans[n];const q=Q[n];
  $('soal').innerHTML=`<div class="h"><h2>Soal ${n+1}</h2><span class="mut">${q.s}</span></div>${body(q)}<div class="op${q.fig?' f':''}" role="radiogroup" aria-label="Pilihan jawaban">${q.o.map((_,j)=>`<label><input type="radio" name="o" id="o${j}" value="${j}"${j===pick?' checked':''}><span class="b">${H[j]}</span>${opt(q,j)}</label>`).join('')}</div>`;main($('soal'),'in');nav();put();$("soal").focus({preventScroll:true});scrollTo(0,0)};
@@ -21,7 +21,7 @@ const lost=()=>pick>=0&&pick!==S.ans[cur],leave=n=>{const l=lost(),c=cur+1;go(n)
 const save=()=>{if(pick<0)return say('Pilih jawaban dulu, atau klik Lewatkan.');S.ans[cur]=pick;const e=cur===109;go((cur+1)%110);if(e)say('Itu soal terakhir. Balik ke nomor 1.')};
 const run=()=>{show('ujian');since=Date.now();go(S.cur);clearInterval(tick);const f=()=>{const r=S.end-Date.now();$('jam').textContent=fmt(r);$('jam').classList.toggle('w1',r<6e5);if(!S.w&&r<6e5&&r>0){S.w=1;put();say('Sisa 10 menit.')}if(r<=0)end(true)};tick=setInterval(f,500);f()};
 const start=()=>{const t=Date.now();S={at:t,end:t+DUR,ans:Array(110).fill(-1),dur:Array(110).fill(0),cur:0};cur=0;since=t;put();run()};
-const score=r=>{for(const k in SEC){const[a,b]=SEC[k];r[k]=0;for(let i=a;i<b;i++)r[k]+=pts(i,r.ans[i])}r.total=r.TWK+r.TIU+r.TKP;return r};
+const score=r=>{for(const k in SEC){const[a,b]=SEC[k];r[k]=0;for(let i=a;i<b;i++)r[k]+=pts(i,r.ans[i])}r.total=r.TWK+r.TIU+r.TKP;r.paket=NP;return r};
 const keep=async r=>{try{const a=JSON.parse(localStorage.getItem(KEY+'-r')||'[]');localStorage.setItem(KEY+'-r',JSON.stringify([r,...a.filter(x=>x.at!==r.at)].slice(0,20)))}catch{}if(db)try{await db.doc('percobaan/p'+r.at).set(r)}catch{say('Hasil kesimpan di browser ini, tapi belum masuk ke penyimpanan online.')}};
 const end=auto=>{if(!S)return;$("msg").hidden=true;clearInterval(tick);if($('dlg').open)$('dlg').close();lap();const r=score({at:S.at,done:Math.min(Date.now(),S.end),ans:S.ans,dur:S.dur.map(Math.round)});S=null;put();hist=[r,...hist.filter(h=>h.at!==r.at)];last=r;result(r,1);keep(r);if(auto)say('Waktu habis. Jawaban yang sudah disimpan langsung dinilai.')};
 const result=(r,baru,ke)=>{const ok=Object.keys(SEC).every(k=>r[k]>=SEC[k][2]),ms={};Q.forEach((q,i)=>{const m=ms[q.s+q.m]??={s:q.s,m:q.m,p:0,n:0,t:0};m.p+=pts(i,r.ans[i]);m.n+=5;m.t+=r.dur[i]});const gap=Object.keys(SEC).filter(k=>r[k]<SEC[k][2]).map(k=>`${k} kurang ${SEC[k][2]-r[k]}`);
@@ -38,9 +38,16 @@ $('selesai').onclick=()=>{ask('Apakah Anda ingin mengakhiri ujian?',cat.akhiri(S
 addEventListener('keydown',e=>{if(!S||$('ujian').hidden||$('dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;const j=H.indexOf(e.key.toUpperCase());if(e.key.length===1&&j>=0){$('o'+j).checked=true;pick=j}else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();save()}});
 addEventListener('pagehide',()=>{if(S&&!$('ujian').hidden){lap();put()}});
 const okS=s=>s&&Array.isArray(s.ans)&&s.ans.length===110&&s.end>0;
-const boot=async d=>{const l=get();S=okS(d?.S)?d.S:okS(l)?l:null;try{hist=JSON.parse(localStorage.getItem(KEY+'-r')||'[]')}catch{}
- try{const r=await fetch('soal.json');if(!r.ok)throw 0;Q=await r.json()}catch{$('mulai').textContent='Soal gagal dimuat, coba muat ulang halaman';return}
- last=hist[0]||null;sheet();$('mulai').disabled=false;$('mulai').textContent='Mulai simulasi';if(S){cur=S.cur;since=Date.now();Date.now()>=S.end?end(true):run()}
- try{db=await window.claude?.use?.('db')||null;if(db){const s=await db.collection('percobaan').get();const m=new Map(hist.map(h=>[h.at,h]));s.docs.forEach(x=>{const h=x.data();if(h&&Array.isArray(h.ans)&&h.ans.length===110)m.set(h.at,{...h})});for(const h of hist)if(!s.docs.some(x=>x.data()?.at===h.at))keep(h);hist=[...m.values()].sort((a,b)=>b.at-a.at);if(!$('awal').hidden){last=hist[0]||null;sheet()}}}catch{}};
-window.claude?.hot?.snapshot?.(()=>({S}));window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+const baca=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},ada=n=>Number.isInteger(n)&&n>=1&&n<=cat.paket;
+const pilihan=()=>{$('jp').textContent=document.title='Simulasi SKD '+NP;$('pk').innerHTML=Array.from({length:cat.paket},(_,i)=>`<button data-p="${i+1}" aria-pressed="${i+1===NP}" aria-label="SKD ${i+1}">${i+1}</button>`).join('')};
+// Catatan online semua paket ada di satu koleksi; catatan lama tanpa nomor paket berarti SKD 1.
+const sinkron=async()=>{if(!db)return;const n=NP;try{const s=await db.collection('percobaan').get();if(n!==NP)return;const m=new Map(hist.map(h=>[h.at,h]));s.docs.forEach(x=>{const h=x.data();if(h&&(h.paket||1)===n&&Array.isArray(h.ans)&&h.ans.length===110)m.set(h.at,{...h})});for(const h of hist)if(!s.docs.some(x=>x.data()?.at===h.at))keep(h);hist=[...m.values()].sort((a,b)=>b.at-a.at);if(!$('awal').hidden){last=hist[0]||null;sheet()}}catch{}};
+// Ganti paket: soal, sesi, dan riwayatnya masing-masing. Ujian yang masih jalan langsung dilanjutkan.
+const muat=async(n,s0)=>{NP=n;KEY=cat.kunci(n);try{localStorage.setItem('skd-p',n)}catch{}const l=get();S=okS(s0)?s0:okS(l)?l:null;hist=baca(KEY+'-r')||[];last=hist[0]||null;pilihan();sheet();$('mulai').disabled=true;$('mulai').textContent='Memuat soal...';
+ let q;try{const r=await fetch(n===1?'soal.json':`soal${n}.json`);if(!r.ok)throw 0;q=await r.json()}catch{if(n===NP)$('mulai').textContent='Soal gagal dimuat, coba muat ulang halaman';return}
+ if(n!==NP)return;Q=q;sheet();$('mulai').disabled=false;$('mulai').textContent='Mulai simulasi';if(S){cur=S.cur;since=Date.now();Date.now()>=S.end?end(true):run()}sinkron()};
+$('pk').onclick=e=>{const n=+e.target.dataset?.p;if(ada(n)&&n!==NP){muat(n);$('pk').children[n-1].focus()}};
+const boot=async d=>{const p=+new URLSearchParams(location.search).get('p'),jalan=Array.from({length:cat.paket},(_,i)=>i+1).find(n=>okS(baca(cat.kunci(n)))),akhir=+baca('skd-p');
+ await muat(ada(d?.p)?d.p:ada(p)?p:jalan||(ada(akhir)?akhir:1),d?.S);try{db=await window.claude?.use?.('db')||null}catch{}sinkron()};
+window.claude?.hot?.snapshot?.(()=>({S,p:NP}));window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
