@@ -5,7 +5,7 @@ const cat=(()=>{const $=i=>document.getElementById(i),U=$('ujian'),hp=matchMedia
  $('v1').onclick=()=>{tata(1);fok()};$('v2').onclick=()=>{tata(2);fok()};$('buka').onclick=()=>{U.classList.toggle('o');scrollTo(0,0);fok()};
  let v=1;try{v=+localStorage.getItem('cat-v')||1}catch{}tata(v);
  return{// Paket simulasi yang sudah ada: SKD 1 sampai paket. SKD 1 memakai kunci lama supaya nilainya tetap kebaca.
-  paket:3,kunci:n=>`skd0${n}-v1`,
+  paket:4,kunci:n=>`skd0${n}-v1`,
   // Di HP panel nomor menutupi soal, jadi ditutup lagi sesudah pindah soal.
   tutup:()=>{if(hp.matches)U.classList.remove('o')},
   info:(judul,menit,ans)=>{const d=ans.filter(a=>a>=0).length;$('uj').textContent=judul;$('ket').innerHTML=[['Batas Waktu',menit+' menit'],['Jumlah Soal',ans.length],['Dijawab',d],['Belum Dijawab',ans.length-d]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')},
