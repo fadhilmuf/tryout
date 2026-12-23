@@ -46,3 +46,4 @@ button,.a,.op label{transition:background-color .15s,transform .12s,border-color
 .hi{animation:hi 1.2s}@keyframes hi{from{background:var(--kb)}}
 .pesta i{animation:jatuh 2.4s ease-in forwards}@keyframes jatuh{to{transform:translate(var(--x),105vh) rotate(var(--r));opacity:.6}}
 }
+#hasil .w{max-width:972px}#hasil .rv,#hasil .gr{max-width:none}

@@ -35,3 +35,4 @@ dialog{border:0;border-radius:12px;padding:24px;max-width:min(460px,92vw);backgr
 .rv{scroll-margin-top:12px;outline:0}
 @media(pointer:coarse){.bub button{width:44px;height:44px}}
 @media(prefers-reduced-motion:no-preference){.in{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateX(18px)}}.hi{animation:hi 1.2s}@keyframes hi{from{background:light-dark(#e2f4e9,#143524)}}.sc .br i,.mt .br i{animation:isi .8s ease-out}@keyframes isi{from{width:0}}}
+#hasil .w{max-width:1000px}#hasil .rv,#hasil .gr{max-width:none}
