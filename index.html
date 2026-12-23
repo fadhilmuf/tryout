@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Latihan SKD per subtes</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<main id="awal"><div class="w">
+ <div class="hd"><div><h1 id="hj">Memuat soal...</h1></div><div class="act"><button class="p" id="rec" disabled>Kilat 10 soal</button><a class="a" href="simulasi/">Simulasi penuh</a></div></div>
+ <div class="lg"><span><i class="sq y"></i>Poin penuh</span><span><i class="sq n"></i>Belum penuh</span><span><i class="sq"></i>Belum dikerjain</span></div>
+ <div class="cs" id="cs"></div>
+ <section id="riw" hidden><h2>Riwayat</h2><br><div class="hs" id="hs"></div></section>
+</div></main>
+<main id="ujian" hidden><nav id="nav" aria-label="Nomor soal"></nav><section id="soal" tabindex="-1"></section></main>
+<div id="bar" hidden><button class="p" id="simpan"></button><button id="lewat">Lewatkan</button><button id="buka">Nomor soal</button><button id="selesai"></button><div id="jam" role="timer" aria-label="Sisa waktu"></div></div>
+<main id="hasil" hidden></main>
+<div id="msg" role="status" hidden></div>
+<dialog id="dlg"><h2 id="dh"></h2><p id="dp"></p><div class="act"><button class="p" id="dy"></button><button id="dn"></button></div></dialog>
+<script src="app.js"></script></body></html>
