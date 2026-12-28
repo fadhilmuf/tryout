@@ -26,7 +26,7 @@ dialog{border:0;border-radius:10px;padding:24px;max-width:min(460px,92vw);backgr
 .rv{border-top:1px solid var(--line);padding-block:22px;max-width:880px}.rv ol{list-style:none;padding:0;margin:14px 0;display:grid;gap:6px}.rv .h{justify-content:flex-start}a{color:var(--g)}.ok{color:var(--g);font-weight:700}.bd{color:light-dark(#8f4d05,#ffb867);font-weight:700}
 .fl{display:flex;gap:10px;flex-wrap:wrap}select{min-height:46px;padding:6px 12px;border:1px solid var(--g);border-radius:6px;background:var(--card)}
 @media(max-width:899px){.no{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}.no button{min-height:44px}.ms button{min-height:44px}}
-@media(max-width:600px){.op.f{grid-template-columns:repeat(3,minmax(0,1fr))}.fr>div{width:72px}.mx{grid-template-columns:repeat(3,80px)}.mx>div{width:80px}.rv li,.op label{grid-template-columns:36px 1fr}.rv li small,.op:not(.f) label small{grid-column:2}}
+@media(max-width:600px){td{padding:7px 6px;font-size:14px}.op.f{grid-template-columns:repeat(3,minmax(0,1fr))}.fr>div{width:72px}.mx{grid-template-columns:repeat(3,80px)}.mx>div{width:80px}.rv li,.op label{grid-template-columns:36px 1fr}.rv li small,.op:not(.f) label small{grid-column:2}}
 
 /* Interaksi */
 button,.a,.op label{transition:background-color .15s,transform .12s,border-color .15s}button:active,.a:active,.op:not(.z) label:active{transform:scale(.97)}
