@@ -2,8 +2,7 @@
 // S: sesi berjalan. mode k = kilat atau materi (dibahas langsung), s = satu subtes (pakai waktu). idx = nomor soal di soal.json.
 const $=i=>document.getElementById(i),H='ABCDE',B=window.BANK,KU=B?B.kunci:'skdlat1',KEY=akun.k(KU),SEC={TWK:[0,30,65,150,25,'Tes Wawasan Kebangsaan'],TIU:[30,65,80,175,45,'Tes Intelegensia Umum'],TKP:[65,110,166,225,30,'Tes Karakteristik Pribadi']};
 // Halaman bank/ memakai layar yang sama dengan soal, kunci nilai, dan halaman depan sendiri (window.BANK).
-if(B)for(const k in B.batas)[SEC[k][0],SEC[k][1]]=B.batas[k];
-const JML=SEC.TKP[1];
+const JML=B?B.jml:SEC.TKP[1];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1e3));return[s/60|0,s%60].map(n=>String(n).padStart(2,'0')).join(':')},mnt=ms=>{const s=Math.round(ms/1e3);return s<60?s+' detik':(s/60|0)+' menit'+(s%60?' '+s%60+' detik':'')};
 // Patokan waktu kilat per soal (ms), kira-kira sama dengan jatah satu subtes.
 const PACE={TWK:48e3,TIU:78e3,TKP:42e3},used=()=>S.dur.reduce((a,b)=>a+b,0)+(S.ans[S.cur]<0?Date.now()-since:0);
@@ -17,7 +16,7 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const naik=(el,v)=>{if(calm.matches||document.hidden||!v){el.textContent=v;return}const t0=performance.now(),f=t=>{const x=Math.max(0,Math.min(1,(t-t0)/700));el.textContent=Math.round(v*(1-(1-x)**3));x<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
 const main=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
 const pesta=()=>{if(calm.matches)return;const d=document.createElement('div');d.className='pesta';d.setAttribute('aria-hidden','true');d.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${Math.random()*100}%;--x:${(Math.random()*160-80)|0}px;--r:${(Math.random()*720)|0}deg;animation-delay:${Math.random()*.5}s;background:var(--${['g','o','ink'][i%3]})"></i>`).join('');document.body.append(d);setTimeout(()=>d.remove(),3200)};
-const pts=(i,a)=>a<0?0:Q[i].p?Q[i].p[a]:a===Q[i].k?5:0,range=(a,b)=>Array.from({length:b-a},(_,i)=>a+i),mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pts=(i,a)=>a<0?0:Q[i].p?Q[i].p[a]:a===Q[i].k?5:0,range=(a,b)=>Array.from({length:b-a},(_,i)=>a+i),punya=k=>Q.map((_,i)=>i).filter(i=>Q[i].s===k),mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const body=q=>(q.t?`<div class="t">${esc(q.t)}</div>`:'')+`<p class="q">${esc(q.q)}</p>`+(q.tb?`<table>${q.tb.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table><p class="q">${esc(q.q2)}</p>`:'')+(q.seq?`<div class="fr">${q.seq.map(s=>`<div>${s}</div>`).join('')}<div>?</div></div>`:'')+(q.ana?`<div class="fr"><div>${q.ana[0]}</div><em>:</em><div>${q.ana[1]}</div><em>=</em><div>${q.ana[2]}</div><em>:</em><div>?</div></div>`:'')+(q.mat?`<div class="mx">${q.mat.map(s=>`<div>${s}</div>`).join('')}<div>?</div></div>`:'');
 const opt=(q,j)=>q.fig?q.o[j]:`<span>${esc(q.o[j])}</span>`,tag=(q,j,y)=>[q.p?q.p[j]+' poin':j===q.k?'Kunci':'',j===y?'jawaban lu':''].filter(Boolean).join(', ');
 const why=q=>`<p>${esc(q.x)}</p>`+cocok(q)+(q.src?`<p class="sm">Sumber: ${q.src.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ')}</p>`:'');
@@ -25,7 +24,7 @@ const why=q=>`<p>${esc(q.x)}</p>`+cocok(q)+(q.src?`<p class="sm">Sumber: ${q.src
 const seen=()=>{const m=Array(JML).fill(-1);for(const h of[...hist].sort((a,b)=>a.done-b.done))h.idx.forEach((n,i)=>{if(h.ans[i]>=0)m[n]=h.ans[i]});return m};
 const WARNA={TWK:['#c93725','#fff'],TIU:['#191c3d','#fff'],TKP:['#0f766c','#fff']};
 // Bank soal: satu baris per materi kisi-kisi, dengan persen kecocokannya.
-const daftar=st=>{$('bank').innerHTML=Object.entries(SEC).map(([k,[a,b,,,,judul]])=>{const M={};range(a,b).forEach(n=>(M[Q[n].m]??=[]).push(n));return`<section class="bk" style="--ak:${WARNA[k][0]}"><h2>${judul}</h2>${Object.entries(M).map(([m,L])=>{const id=k+m,c=Math.round(L.reduce((s,n)=>s+Q[n].c,0)/L.length);mat[id]=[k,m,L];return`<button data-m="${esc(id)}" aria-label="${esc(m)}, cocok ${c}% dengan kisi-kisi, ${L.filter(n=>st(n)==='y').length} dari ${L.length} poin penuh"><b>${esc(m)}</b><span class="sqs">${L.map(n=>`<i class="sq ${st(n)}"></i>`).join('')}</span><span class="ps">${c}%</span></button>`}).join('')}<button class="gel" data-k="${k}">10 soal campur</button></section>`}).join('');riwayat()};
+const daftar=st=>{$('bank').innerHTML=Object.entries(SEC).map(([k,[,,,,,judul]])=>{const M={};punya(k).forEach(n=>(M[Q[n].m]??=[]).push(n));return`<section class="bk" style="--ak:${WARNA[k][0]}"><h2>${judul}</h2>${Object.entries(M).map(([m,L])=>{const id=k+m,c=Math.round(L.reduce((s,n)=>s+Q[n].c,0)/L.length);mat[id]=[k,m,L];return`<button data-m="${esc(id)}" aria-label="${esc(m)}, cocok ${c}% dengan kisi-kisi, ${L.filter(n=>st(n)==='y').length} dari ${L.length} poin penuh"><b>${esc(m)}</b><span class="sqs">${L.map(n=>`<i class="sq ${st(n)}"></i>`).join('')}</span><span class="ps">${c}%</span></button>`}).join('')}<button class="gel" data-k="${k}">10 soal campur</button></section>`}).join('');riwayat()};
 const riwayat=()=>{$('riw').hidden=!hist.length;$('hs').innerHTML=hist.slice(0,12).map((h,i)=>`<div><span>${esc(new Date(h.at).toLocaleDateString('id-ID',{day:'numeric',month:'short'}))}, ${esc(nama(h))}, <b>${sum(h)} / ${h.idx.length*5}</b></span><button data-h="${i}">Lihat</button></div>`).join('')};
 // Unsur kisi-kisi yang diuji dan persen kecocokan soal, hanya ada di bank soal.
 const cocok=q=>q.c?`<p class="sm mut">Kisi-kisi: ${esc(q.u)}, cocok ${q.c}%</p>`:'';
@@ -44,7 +43,7 @@ const materi=id=>{const[k,m,L]=mat[id],A=seen(),D=$('lat');$('lh').textContent=m
 const art=(n,y,t,i)=>{const q=Q[n],p=pts(n,y);return`<article class="rv" id="r${i}" tabindex="-1"><div class="h"><h3>Soal ${i}</h3><span class="mut">${esc(q.m)}</span><span class="${p===5?'ok':'bd'}">${y<0?'Kosong, 0 poin':p+' poin'}</span>${t?`<span class="mut">${mnt(t)}</span>`:''}</div>${body(q)}<ol>${q.o.map((_,j)=>`<li class="${j===q.k?'k':j===y?'m':''}"><span class="l">${H[j]}</span>${opt(q,j)}<small>${tag(q,j,y)}</small></li>`).join('')}</ol><div class="x">${why(q)}</div></article>`};
 const nama=h=>h.mode==='s'?`${h.sec} satu subtes`:h.mat?`${h.sec} ${h.mat}`:`${h.sec} kilat`,sum=h=>h.idx.reduce((s,n,i)=>s+pts(n,h.ans[i]),0);
 const mulai=(mode,sec,idx,m)=>{const t=Date.now();S={mode,sec,mat:m||'',idx,at:t,end:mode==='s'?t+SEC[sec][4]*6e4:0,ans:idx.map(()=>-1),dur:idx.map(()=>0),cur:0};run()};
-const kilat=k=>{const[a,b]=SEC[k],A=seen(),g=n=>A[n]<0?0:pts(n,A[n])<5?1:2,L=mix(range(a,b)).sort((x,y)=>g(x)-g(y)).slice(0,10);mulai('k',k,mix(L))};
+const kilat=k=>{const A=seen(),g=n=>A[n]<0?0:pts(n,A[n])<5?1:2,L=mix(punya(k)).sort((x,y)=>g(x)-g(y)).slice(0,10);mulai('k',k,mix(L))};
 const lap=()=>{const t=Date.now();if(S.mode==='s'||S.ans[S.cur]<0)S.dur[S.cur]+=Math.max(0,(S.end?Math.min(t,S.end):t)-since);since=t};
 const go=n=>{lap();S.cur=n;pick=S.ans[n];draw();main($('soal'),'in');put();$('soal').focus({preventScroll:true});scrollTo(0,0)};
 const draw=()=>{const n=S.cur,q=Q[S.idx[n]],N=S.idx.length,k=S.mode==='k',z=k&&S.ans[n]>=0,y=S.ans[n],p=pts(S.idx[n],y);
@@ -79,7 +78,7 @@ addEventListener('keydown',e=>{if(!S||$('ujian').hidden||$('dlg').open||$('lat')
 addEventListener('pagehide',()=>{if(S&&!$('ujian').hidden){lap();put()}});
 const okS=s=>s&&SEC[s.sec]&&Array.isArray(s.idx)&&s.idx.length&&Array.isArray(s.ans)&&s.ans.length===s.idx.length,okR=h=>okS(h)&&h.at>0&&Array.isArray(h.dur)&&h.idx.every(n=>n>=0&&n<JML);
 const boot=async d=>{const l=ls(KEY);S=okS(d?.S)?d.S:okS(l)?l:null;hist=(ls(KEY+'-r')||[]).filter(okR);
- try{const r=await fetch('soal.json');if(!r.ok)throw 0;Q=await r.json()}catch{$('hj').textContent='Soal gagal dimuat, coba muat ulang';return}
+ try{const r=await fetch('soal.json?v=8');if(!r.ok)throw 0;Q=await r.json()}catch{$('hj').textContent='Soal gagal dimuat, coba muat ulang';return}
  if(S){since=Date.now();S.end&&Date.now()>=S.end?end(true):run()}else home();
  // Nilai dari perangkat lain menyusul sesudah halaman tampil.
  akun.sinkron().then(()=>{hist=(ls(KEY+'-r')||[]).filter(okR);if(!$('awal').hidden&&akun.nama)home()}).catch(()=>{});
