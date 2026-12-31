@@ -1,6 +1,6 @@
 {
 // S: sesi berjalan. mode k = kilat atau materi (dibahas langsung), s = satu subtes (pakai waktu). idx = nomor soal di soal.json.
-const $=i=>document.getElementById(i),H='ABCDE',B=window.BANK,KEY=B?B.kunci:'skdlat1',SEC={TWK:[0,30,65,150,25,'Tes Wawasan Kebangsaan'],TIU:[30,65,80,175,45,'Tes Intelegensia Umum'],TKP:[65,110,166,225,30,'Tes Karakteristik Pribadi']};
+const $=i=>document.getElementById(i),H='ABCDE',B=window.BANK,KU=B?B.kunci:'skdlat1',KEY=akun.k(KU),SEC={TWK:[0,30,65,150,25,'Tes Wawasan Kebangsaan'],TIU:[30,65,80,175,45,'Tes Intelegensia Umum'],TKP:[65,110,166,225,30,'Tes Karakteristik Pribadi']};
 // Halaman bank/ memakai layar yang sama dengan soal, kunci nilai, dan halaman depan sendiri (window.BANK).
 if(B)for(const k in B.batas)[SEC[k][0],SEC[k][1]]=B.batas[k];
 const JML=SEC.TKP[1];
@@ -62,7 +62,7 @@ const jam=()=>{const J=$('jam');if(!S)return;if(S.mode==='s'){const r=S.end-Date
 const run=()=>{show('ujian');since=Date.now();pick=S.ans[S.cur];go(S.cur);clearInterval(tick);tick=setInterval(jam,500);jam()};
 // Kilat hanya mencatat soal yang dijawab; satu subtes mencatat semuanya.
 const rec=()=>{const I=S.idx.map((_,i)=>i).filter(i=>S.mode==='s'||S.ans[i]>=0);return{at:S.at,done:S.end?Math.min(Date.now(),S.end):Date.now(),mode:S.mode,sec:S.sec,mat:S.mat,idx:I.map(i=>S.idx[i]),ans:I.map(i=>S.ans[i]),dur:I.map(i=>Math.round(S.dur[i]))}};
-const keep=async r=>{hist=[r,...hist.filter(h=>h.at!==r.at)].sort((a,b)=>b.at-a.at);ls(KEY+'-r',hist.slice(0,60));if(db)try{await db.doc('latihan/l'+r.at).set(r)}catch{say('Kesimpan di browser ini, tapi belum masuk ke penyimpanan online.')}};
+const keep=async r=>{hist=[r,...hist.filter(h=>h.at!==r.at)].sort((a,b)=>b.at-a.at);ls(KEY+'-r',hist.slice(0,300));akun.kirim(KU,r).catch(()=>say('Belum masuk ke penyimpanan online, nanti dicoba lagi.'));if(db)try{await db.doc('latihan/l'+r.at).set(r)}catch{say('Kesimpan di browser ini, tapi belum masuk ke penyimpanan online.')}};
 const end=auto=>{if(!S)return;$('msg').hidden=true;clearInterval(tick);if($('dlg').open)$('dlg').close();lap();const r=rec();S=null;put();if(!r.idx.length)return home();keep(r);result(r,1);if(auto)say('Waktu habis. Jawaban yang sudah disimpan langsung dinilai.')};
 const result=(r,baru)=>{const s=r.mode==='s',[,,pas,max]=SEC[r.sec],v=sum(r),full=r.idx.filter((n,i)=>pts(n,r.ans[i])===5).length,t=r.dur.reduce((a,b)=>a+b,0),ks=r.ans.filter(a=>a<0).length;
  $('hasil').innerHTML=`<div class="w"><div class="hd"><div><h1>${s?`Nilai ${r.sec} lu <span id="nv">${v}</span> dari ${max}`:`${esc(nama(r))}: <span id="nv">${v}</span> dari ${r.idx.length*5} poin`}</h1><p class="mut">${s?(v>=pas?`Lewat batas ${pas}`:`Kurang ${pas-v} dari batas ${pas}`)+(ks?`, ${ks} kosong`:''):`${full} dari ${r.idx.length} poin penuh`}, ${mnt(s?r.done-r.at:t)}</p></div><div class="act"><button class="p" id="rapor">Lihat rapor</button><button id="lagi">Kilat ${r.sec} lagi</button></div></div><div><h2>Pembahasan</h2><div class="no gr" id="gr"></div><div class="fl"><select id="f2" aria-label="Soal yang ditampilkan"><option value="s">Yang belum poin penuh</option><option value="">Semua soal</option></select></div><br><div id="rv"></div></div></div>`;
@@ -81,6 +81,8 @@ const okS=s=>s&&SEC[s.sec]&&Array.isArray(s.idx)&&s.idx.length&&Array.isArray(s.
 const boot=async d=>{const l=ls(KEY);S=okS(d?.S)?d.S:okS(l)?l:null;hist=(ls(KEY+'-r')||[]).filter(okR);
  try{const r=await fetch('soal.json');if(!r.ok)throw 0;Q=await r.json()}catch{$('hj').textContent='Soal gagal dimuat, coba muat ulang';return}
  if(S){since=Date.now();S.end&&Date.now()>=S.end?end(true):run()}else home();
+ // Nilai dari perangkat lain menyusul sesudah halaman tampil.
+ akun.sinkron().then(()=>{hist=(ls(KEY+'-r')||[]).filter(okR);if(!$('awal').hidden&&akun.nama)home()}).catch(()=>{});
  try{db=await window.claude?.use?.('db')||null;if(db){const s=await db.collection('latihan').get(),m=new Map(hist.map(h=>[h.at,h])),on=new Set;s.docs.forEach(x=>{const h=x.data();if(okR(h)){on.add(h.at);const o=m.get(h.at);if(!o||o.done<=h.done)m.set(h.at,{...h})}});const miss=hist.filter(h=>!on.has(h.at));hist=[...m.values()].sort((a,b)=>b.at-a.at);for(const h of miss)await keep(h);if(!$('awal').hidden)home()}}catch{}};
 window.claude?.hot?.snapshot?.(()=>({S}));window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
